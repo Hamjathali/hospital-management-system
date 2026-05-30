@@ -1,0 +1,10 @@
+.\mvnw clean install
+.\mvnw spring-boot:run
+
+
+http://localhost:8081/swagger-ui/index.html
+
+
+
+
+"add AI feature"
