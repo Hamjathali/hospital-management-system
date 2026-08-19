@@ -36,10 +36,10 @@ jobs:
       # Build Docker Images without tests
       - name: Build Docker Images
         run: |
-          docker compose build --build-arg MAVEN_OPTS="-DskipTests"
+          docker compose -f Hospital-Backend/docker-compose.yml build
 
 
       # Push Docker Images
       - name: Push Docker Images
         run: |
-          docker compose push
+          docker compose -f Hospital-Backend/docker-compose.yml push
