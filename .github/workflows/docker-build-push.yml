@@ -36,10 +36,16 @@ jobs:
           echo "POSTGRES_PASSWORD=${{ secrets.POSTGRES_PASSWORD }}" >> Hospital-Backend/.env
 
 
-      # 4. Build all Spring Boot JAR files
+      #4. Build all Spring Boot JAR files
       - name: Build Maven Projects
         run: |
           cd Hospital-Backend
+
+          chmod +x eureka-server/mvnw
+          chmod +x gateway-service/mvnw
+          chmod +x doctor-service/mvnw
+          chmod +x patient-service/mvnw
+          chmod +x auth-service/mvnw
 
           cd eureka-server
           ./mvnw clean package -DskipTests
@@ -60,7 +66,6 @@ jobs:
           cd auth-service
           ./mvnw clean package -DskipTests
           cd ..
-
 
       # 5. Login Docker Hub
       - name: Login to Docker Hub
