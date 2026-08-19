@@ -10,4 +10,5 @@ public class DoctorDTO {
     private String specialization;
     private int experience;
     private String hospital;
+    private Long hospitalId;
 }

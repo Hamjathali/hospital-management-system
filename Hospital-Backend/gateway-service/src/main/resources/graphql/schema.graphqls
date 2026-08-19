@@ -1,0 +1,75 @@
+type Patient {
+
+    id: ID
+    doctorId: ID
+    name: String
+    age: Int
+    disease: String
+    bloodPressure: String
+    temperature: Float
+
+    doctor: Doctor
+
+}
+
+type Doctor {
+
+    id: ID
+    name: String
+    specialization: String
+    experience: Int
+    hospitalId: ID
+
+}
+
+type Query {
+    patient(id: ID!): Patient
+    patients: [Patient]
+
+    doctor(id: ID!): Doctor
+    doctors: [Doctor]
+}
+
+type Mutation {
+
+    createPatient(
+        doctorId: ID!
+        name: String!
+        age: Int!
+        disease: String!
+        bloodPressure: String!
+        temperature: Float!
+    ): Patient
+
+    updatePatient(
+            id: ID!
+            doctorId: ID!
+            name: String!
+            age: Int!
+            disease: String!
+            bloodPressure: String!
+            temperature: Float!
+        ): Patient
+
+
+    deletePatient(id: ID!): String
+
+
+    createDoctor(
+        name: String!
+        specialization: String!
+        experience: Int!
+        hospitalId: ID!
+    ): Doctor
+
+    updateDoctor(
+        id: ID!
+        name: String!
+        specialization: String!
+        experience: Int!
+        hospitalId: ID!
+    ): Doctor
+
+    deleteDoctor(id: ID!): String
+
+}

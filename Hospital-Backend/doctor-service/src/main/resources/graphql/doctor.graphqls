@@ -1,0 +1,42 @@
+type Doctor {
+
+    id: ID
+    name: String
+    specialization: String
+    experience: Int
+    hospitalId: ID
+
+}
+
+type Query {
+
+    doctors: [Doctor]
+
+    doctor(id: ID!): Doctor
+
+}
+
+type Mutation {
+
+    createDoctor(
+
+        name: String!
+        specialization: String!
+        experience: Int!
+        hospitalId: ID!
+
+    ): Doctor
+
+    updateDoctor(
+
+        id: ID!
+        name: String!
+        specialization: String!
+        experience: Int!
+        hospitalId: ID!
+
+    ): Doctor
+
+    deleteDoctor(id: ID!): String
+
+}

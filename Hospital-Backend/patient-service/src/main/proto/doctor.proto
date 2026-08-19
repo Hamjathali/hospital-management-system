@@ -1,0 +1,48 @@
+syntax = "proto3";
+
+option java_multiple_files = true;
+option java_package = "com.hospital.grpc";
+
+// SERVICE 
+service DoctorService {
+
+  rpc createDoctor (DoctorRequest) returns (DoctorResponse);
+
+  rpc getAllDoctors (Empty) returns (DoctorList);
+
+  rpc getDoctorById (DoctorIdRequest) returns (DoctorResponse);
+
+  rpc updateDoctor (DoctorRequest) returns (DoctorResponse);
+
+  rpc deleteDoctor (DoctorIdRequest) returns (Empty);
+}
+
+
+// REQUEST 
+message Empty {}
+
+message DoctorIdRequest {
+  int64 id = 1;
+}
+
+message DoctorRequest {
+  int64 id = 1;
+  string name = 2;
+  string specialization = 3;
+  int32 experience = 4;
+  int64 hospitalId = 5;
+}
+
+// RESPONSE 
+
+message DoctorResponse {
+  int64 id = 1;
+  string name = 2;
+  string specialization = 3;
+  int32 experience = 4;
+  int64 hospitalId = 5;
+}
+
+message DoctorList {
+  repeated DoctorResponse doctors = 1;
+}

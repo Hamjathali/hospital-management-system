@@ -1,5 +1,7 @@
 package com.hospital.patient_service.entity;
 
+import java.io.Serializable;
+
 import jakarta.persistence.*;
 
 import jakarta.validation.constraints.NotBlank;
@@ -9,7 +11,9 @@ import lombok.Data;
 
 @Entity
 @Data
-public class Patient {
+public class Patient implements Serializable {
+
+    private static final long serialVersionUID = 1L;
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
