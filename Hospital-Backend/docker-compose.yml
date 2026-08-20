@@ -6,7 +6,7 @@ services:
   # http://localhost:8761
   eureka-server:
     build: ./eureka-server
-    image: hamjathali/hospital-eureka:latest
+    image: ghcr.io/hamjathali/hospital-eureka-server
     container_name: eureka-server
     ports:
       - "8761:8761"
@@ -15,7 +15,7 @@ services:
   # http://localhost:8080
   gateway-service:
     build: ./gateway-service
-    image: hamjathali/hospital-gateway:latest
+    image: ghcr.io/hamjathali/hospital-gateway-service
     container_name: gateway-service
     ports:
       - "8080:8080"
@@ -27,7 +27,7 @@ services:
   # Doctor
   doctor-service:
     build: ./doctor-service
-    image: hamjathali/hospital-doctor:latest
+    image: ghcr.io/hamjathali/hospital-doctor-service
     container_name: doctor-service
     ports:
       - "9091:9091"
@@ -45,7 +45,7 @@ services:
   # Patient
   patient-service:
     build: ./patient-service
-    image: hamjathali/hospital-patient:latest
+    image: ghcr.io/hamjathali/hospital-patient-service
     container_name: patient-service
     ports:
       - "9092:9092"
@@ -63,7 +63,7 @@ services:
   # Auth
   auth-service:
     build: ./auth-service
-    image: hamjathali/hospital-auth:latest
+    image: ghcr.io/hamjathali/hospital-auth-service
     container_name: auth-service
     ports:
       - "8083:8083"
